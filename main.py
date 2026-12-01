@@ -1,14 +1,11 @@
-# Personal Expense Tracker
-# Helps students see where their money goes by recording,
-# categorizing, summarizing, and searching their spending.
 
 from datetime import date
 
-# All expenses are stored in this list.
-# Each expense is a dictionary: amount, category, description, date.
+import datasafe
+
+
 expenses = []
 
-# Fixed categories so the user picks a number instead of typing
 CATEGORIES = ["Food", "Transport", "School", "Entertainment", "Other"]
 
 
@@ -142,24 +139,34 @@ def search_expenses():
         print(f"Subtotal: ${sum(e['amount'] for e in results):.2f}")
 
 
-def show_menu():
+def show_menu(username):
     """Print the main menu."""
-    print("\n===== Personal Expense Tracker =====")
+    print(f"\n===== Personal Expense Tracker ({username}) =====")
     print("1. Add expense")
     print("2. View all expenses")
     print("3. Summarize spending")
     print("4. Search expenses")
-    print("5. Exit")
+    print("5. Save and exit")
 
 
 def main():
-    """Run the menu loop until the user chooses Exit."""
+    """Log in, load saved expenses, then run the menu loop until Exit."""
+    username = datasafe.auth_menu()
+    if username is None:
+        print("Goodbye!")
+        return
+
+    # Load this user's past expenses into the shared list
+    expenses.extend(datasafe.load_expenses(username))
+    print(f"Loaded {len(expenses)} saved expense(s).")
+
     while True:
-        show_menu()
+        show_menu(username)
         choice = input("Choose an option (1-5): ").strip()
 
         if choice == "1":
             add_expense()
+            datasafe.save_expenses(username, expenses)  # save right away
         elif choice == "2":
             view_expenses()
         elif choice == "3":
@@ -167,10 +174,12 @@ def main():
         elif choice == "4":
             search_expenses()
         elif choice == "5":
-            print("Goodbye! Keep tracking your spending.")
+            datasafe.save_expenses(username, expenses)
+            print("Saved. Goodbye! Keep tracking your spending.")
             break
         else:
             print("Invalid option. Please enter a number from 1 to 5.")
 
 
-main()
+if __name__ == "__main__":
+    main()
