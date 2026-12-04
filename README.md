@@ -24,12 +24,13 @@ python3 main.py
 
 ## Features
 
+- Sign up and log in with password protection for separate accounts.
 - Record an amount, category, description, and the current date for each expense.
 - View all expenses and the total amount spent.
 - Summarize total spending by category, including each category's percentage of spending.
 - Search expenses by category or by a keyword in the description.
 - Validate expense amounts and category selections.
-
+  
 Available categories are **Food**, **Transport**, **School**, **Entertainment**, and **Other**.
 
 ## Usage
@@ -46,4 +47,4 @@ Enter a positive amount when adding an expense, select a category by its number,
 
 ## Data storage
 
-Expenses are kept in memory while the program is running. They are not saved to a file, so entries are cleared when you exit.
+User credentials and expense records are automatically saved to local JSON files (users.json and expenses_<username>.json) in the project directory, so your entries are saved even after you exit.
