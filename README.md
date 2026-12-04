@@ -48,3 +48,15 @@ Enter a positive amount when adding an expense, select a category by its number,
 ## Data storage
 
 User credentials and expense records are automatically saved to local JSON files (users.json and expenses_<username>.json) in the project directory, so your entries are saved even after you exit.
+
+## Team Contributions
+
+Panha Phoun: User Authentication — Registration, login flow, and password security.
+
+Ma Sopheamongkul: Data Persistence — JSON file reading, safe writing, and data loading.
+
+Keo Chansonirath: Expense Operations — Adding, viewing, and input validation.
+
+Sorn Leakhena: Analytics & Search — Spending summaries, percentages, and keyword search.
+
+Hong Rothsokeven: CLI Interface & Docs — Main menu navigation, control flow, and documentation.
